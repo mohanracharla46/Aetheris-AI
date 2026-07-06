@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html class="light scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Admin Dashboard | Aetheris AI</title>
+    <meta name="robots" content="noindex, nofollow"/>
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <!-- Google Fonts: Inter and JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+    <!-- SheetJS Excel Library -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    
+    <!-- Tailwind CSS with configuration mapped to the resolved MASTER.md tokens -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: "#F97316",    // Solid Orange
+                            secondary: "#10B981",  // Solid Emerald Green
+                            bgDark: "#F8FAFC",     // Solid Light Slate
+                            bgCard: "#FFFFFF",     // Solid White
+                            border: "#E2E8F0",     // Solid Border
+                        }
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                        mono: ["JetBrains Mono", "monospace"]
+                    },
+                    boxShadow: {
+                        'glass-sm': '0 2px 8px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.6)',
+                        'glass-md': '0 8px 20px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8)',
+                        'glass-lg': '0 16px 32px rgba(0, 0, 0, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9)'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @keyframes slide-up {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-slide-up {
+            animation: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        /* Glass Panel base class - Solid white fills with high blur */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid #E2E8F0;
+        }
+        
+        /* Form focus triggers */
+        input:focus, textarea:focus, select:focus {
+            outline: none !important;
+            border-color: #F97316 !important;
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15) !important;
+        }
+
+        /* Custom scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.02);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-700 font-sans antialiased custom-scrollbar min-h-screen relative flex flex-col">
+
+    <!-- Interactive Canvas Particle Background -->
+    <canvas id="animation-canvas" class="fixed inset-0 z-0 pointer-events-none opacity-40"></canvas>
+
+    <!-- Passcode Verification Screen (Active initially) -->
+    <div id="auth-screen" class="fixed inset-0 z-50 bg-[#F8FAFC] flex items-center justify-center px-6">
+        <div class="w-full max-w-md glass-panel p-8 rounded-2xl shadow-glass-lg text-center animate-slide-up">
+            <div class="w-16 h-16 bg-orange-500/10 border border-orange-500/20 rounded-2xl flex items-center justify-center text-brand-primary mx-auto mb-6">
+                <span class="material-symbols-outlined text-[32px]">admin_panel_settings</span>
+            </div>
+            <h1 class="text-2xl font-bold text-slate-900 mb-2">Systems Administration</h1>
+            <p class="text-xs text-slate-500 mb-6 uppercase font-mono tracking-wider">Aetheris AI Console Isolation</p>
+            
+            <form id="auth-form" class="space-y-4">
+                <div class="flex flex-col gap-2 text-left">
+                    <label for="admin-passcode" class="text-xs font-mono uppercase tracking-wider text-slate-800 font-semibold">
+                        Enter Security Passcode
+                    </label>
+                    <input type="password" id="admin-passcode" 
+                           class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-center font-mono tracking-widest text-slate-950 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary w-full cursor-text"
+                           placeholder="••••••••" required autofocus/>
+                    <span id="auth-error" class="text-xs text-red-500 font-semibold mt-1 hidden">Invalid security passcode. Access denied.</span>
+                </div>
+                <button type="submit" class="w-full bg-brand-primary hover:bg-orange-600 text-white font-bold py-3.5 rounded-xl text-sm transition-all duration-200 cursor-pointer shadow-glass-sm flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-base">vpn_key</span>
+                    Authenticate Console
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard UI (Hidden initially) -->
+    <div id="dashboard-ui" class="hidden flex-1 flex flex-col relative z-10">
+        
+        <!-- Navigation Header -->
+        <nav class="glass-panel border-b border-slate-200 h-20 flex items-center">
+            <div class="max-w-7xl mx-auto px-6 w-full flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="relative w-10 h-10 flex items-center justify-center">
+                        <div class="absolute inset-0 bg-brand-secondary rounded-xl"></div>
+                        <div class="absolute inset-[2px] bg-[#F8FAFC] rounded-[10px] flex items-center justify-center">
+                            <span class="material-symbols-outlined text-brand-primary text-[20px]">psychology</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-lg leading-tight tracking-wider text-slate-900">AETHERIS AI</span>
+                        <span class="text-[10px] uppercase font-mono tracking-widest text-brand-secondary">Console Admin</span>
+                    </div>
+                </div>
+
+                <!-- Admin Action buttons -->
+                <div class="flex items-center gap-4">
+                    <span class="bg-emerald-500/10 text-brand-secondary border border-emerald-500/20 px-3 py-1 rounded-full text-xs font-mono font-semibold flex items-center gap-1.5">
+                        <span class="w-2 h-2 bg-brand-secondary rounded-full animate-ping"></span>
+                        Console Active
+                    </span>
+                    <button onclick="logoutAdmin()" class="border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer">
+                        <span class="material-symbols-outlined text-sm">lock</span>
+                        Lock Panel
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Console Body -->
+        <main class="max-w-7xl mx-auto px-6 py-10 w-full flex-1 flex flex-col gap-8">
+            
+            <!-- Statistics Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                
+                <!-- Metric 1 -->
+                <div class="border border-slate-200 rounded-2xl p-6 bg-white shadow-sm flex items-center gap-6">
+                    <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center text-brand-primary border border-orange-500/20">
+                        <span class="material-symbols-outlined text-[24px]">description</span>
+                    </div>
+                    <div>
+                        <p class="text-xs font-mono uppercase tracking-wider text-slate-500 font-bold mb-0.5">Total Applications</p>
+                        <h2 id="metric-applications" class="text-3xl font-extrabold text-slate-900">0</h2>
+                    </div>
+                </div>
+
+                <!-- Metric 2 -->
+                <div class="border border-slate-200 rounded-2xl p-6 bg-white shadow-sm flex items-center gap-6">
+                    <div class="w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center text-brand-secondary border border-emerald-500/20">
+                        <span class="material-symbols-outlined text-[24px]">work</span>
+                    </div>
+                    <div>
+                        <p class="text-xs font-mono uppercase tracking-wider text-slate-500 font-bold mb-0.5">Active Job Openings</p>
+                        <h2 id="metric-jobs" class="text-3xl font-extrabold text-slate-900">0</h2>
+                    </div>
+                </div>
+
+                <!-- Metric 3 -->
+                <div class="border border-slate-200 rounded-2xl p-6 bg-white shadow-sm flex items-center gap-6 sm:col-span-2 md:col-span-1">
+                    <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center text-slate-500 border border-slate-200">
+                        <span class="material-symbols-outlined text-[24px]">database</span>
+                    </div>
+                    <div>
+                        <p class="text-xs font-mono uppercase tracking-wider text-slate-500 font-bold mb-0.5">Database State</p>
+                        <h2 class="text-base font-bold text-slate-800 font-mono">SQLite (database.db)</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Two-Column Controls Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Left Column: Applications Table (Takes 2/3 width on desktop) -->
+                <section class="lg:col-span-2 flex flex-col gap-6">
+                    <div class="border border-slate-200 rounded-2xl bg-white p-6 shadow-sm flex-1 flex flex-col min-h-[400px]">
+                        
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <h2 class="text-xl font-bold text-slate-950">Received Applications</h2>
+                                <p class="text-xs text-slate-600">Review candidate submissions and download resumes.</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <button onclick="downloadExcel()" class="bg-brand-secondary hover:bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-glass-sm flex items-center gap-1.5 cursor-pointer">
+                                    <span class="material-symbols-outlined text-[16px]">file_download</span>
+                                    Export Excel
+                                </button>
+                                <button onclick="loadApplications()" class="p-2 border border-slate-200 hover:border-brand-primary rounded-xl transition-all duration-200 flex items-center justify-center cursor-pointer text-slate-600 hover:text-brand-primary" title="Refresh List">
+                                    <span class="material-symbols-outlined text-[20px]">refresh</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Table Container -->
+                        <div class="overflow-x-auto custom-scrollbar flex-1 border border-slate-100 rounded-xl">
+                            <table class="w-full border-collapse text-left text-sm text-slate-600 min-w-[600px]">
+                                <thead class="bg-slate-50 text-xs font-mono uppercase text-slate-800 border-b border-slate-100">
+                                    <tr>
+                                        <th class="px-4 py-3 font-semibold">Candidate</th>
+                                        <th class="px-4 py-3 font-semibold">Position</th>
+                                        <th class="px-4 py-3 font-semibold">Portfolio</th>
+                                        <th class="px-4 py-3 font-semibold">Attached Resume</th>
+                                        <th class="px-4 py-3 font-semibold text-center">Cover Note</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="applications-table-body" class="divide-y divide-slate-100">
+                                    <!-- Populated dynamically -->
+                                    <tr>
+                                        <td colspan="5" class="text-center py-12 text-slate-600 italic">Loading application records...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Right Column: Add & Manage Positions (Takes 1/3 width on desktop) -->
+                <aside class="flex flex-col gap-8">
+                    
+                    <!-- Form Panel: Publish New Role -->
+                    <div class="border border-slate-200 rounded-2xl bg-white p-6 shadow-sm">
+                        <h2 class="text-xl font-bold text-slate-950 mb-1">Publish Open Position</h2>
+                        <p class="text-xs text-slate-600 mb-6">Create a job listing that syncs immediately to the Careers page.</p>
+                        
+                        <form id="add-job-form" class="space-y-4">
+                            <div class="flex flex-col gap-1.5">
+                                <label for="job-title" class="text-xs font-mono uppercase tracking-wider text-slate-800 font-semibold">Job Title</label>
+                                <input type="text" id="job-title" class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 cursor-text w-full" placeholder="e.g. Senior RAG Engineer" required/>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="flex flex-col gap-1.5">
+                                    <label for="job-dept" class="text-xs font-mono uppercase tracking-wider text-slate-800 font-semibold">Department</label>
+                                    <input type="text" id="job-dept" class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 cursor-text w-full" placeholder="e.g. Engineering" required/>
+                                </div>
+                                <div class="flex flex-col gap-1.5">
+                                    <label for="job-type" class="text-xs font-mono uppercase tracking-wider text-slate-800 font-semibold">Job Type</label>
+                                    <select id="job-type" class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 cursor-pointer w-full" required>
+                                        <option value="Full-Time" selected>Full-Time</option>
+                                        <option value="Part-Time">Part-Time</option>
+                                        <option value="Contract">Contract</option>
+                                        <option value="Internship">Internship</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                  <div class="flex flex-col gap-1.5">
+                                      <label for="job-loc" class="text-xs font-mono uppercase tracking-wider text-slate-800 font-semibold">Location</label>
+                                      <input type="text" id="job-loc" class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 cursor-text w-full" placeholder="e.g. Bangalore / Hybrid" required/>
+                                  </div>
+                                  <div class="flex flex-col gap-1.5">
+                                      <label for="job-exp" class="text-xs font-mono uppercase tracking-wider text-slate-800 font-semibold">Experience</label>
+                                      <input type="text" id="job-exp" class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 cursor-text w-full" placeholder="e.g. 3+ Years" required/>
+                                  </div>
+                              </div>
+ 
+                              <div class="flex flex-col gap-1.5">
+                                  <label for="job-salary" class="text-xs font-mono uppercase tracking-wider text-slate-800 font-semibold">Salary Range</label>
+                                  <input type="text" id="job-salary" class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 cursor-text w-full" placeholder="e.g. $120,000 - $160,000 / year or Competitive" required/>
+                              </div>
+
+                            <div class="flex flex-col gap-1.5">
+                                <label for="job-summary" class="text-xs font-mono uppercase tracking-wider text-slate-800 font-semibold">Summary / Description</label>
+                                <textarea id="job-summary" rows="3" class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 cursor-text w-full resize-y" placeholder="Brief outline of the job role..." required></textarea>
+                            </div>
+
+                            <div class="flex flex-col gap-1.5">
+                                <label for="job-responsibilities" class="text-xs font-mono uppercase tracking-wider text-slate-800 font-semibold flex justify-between">
+                                    <span>Responsibilities</span>
+                                    <span class="text-[9px] text-slate-500 font-normal normal-case">(One bullet per line)</span>
+                                </label>
+                                <textarea id="job-responsibilities" rows="3" class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 cursor-text w-full resize-y" placeholder="Optimize indices...&#10;Design swarm graph..." required></textarea>
+                            </div>
+
+                            <div class="flex flex-col gap-1.5">
+                                <label for="job-requirements" class="text-xs font-mono uppercase tracking-wider text-slate-800 font-semibold flex justify-between">
+                                    <span>Requirements</span>
+                                    <span class="text-[9px] text-slate-500 font-normal normal-case">(One bullet per line)</span>
+                                </label>
+                                <textarea id="job-requirements" rows="3" class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 cursor-text w-full resize-y" placeholder="3+ years in NLP...&#10;Experience with Python..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-brand-primary hover:bg-orange-600 text-white font-bold py-3 rounded-xl text-xs shadow-glass-sm hover:scale-[1.01] active:scale-95 transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer">
+                                <span class="material-symbols-outlined text-sm">publish</span>
+                                Publish Position
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- List Panel: Manage Active Roles -->
+                    <div class="border border-slate-200 rounded-2xl bg-white p-6 shadow-sm flex flex-col gap-4">
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-950 mb-1">Manage Roles</h2>
+                            <p class="text-xs text-slate-600">Delete active positions to archive them from public views.</p>
+                        </div>
+                        
+                        <div id="manage-jobs-list" class="flex flex-col gap-2 max-h-[300px] overflow-y-auto custom-scrollbar pr-1 divide-y divide-slate-100">
+                            <!-- Populated dynamically -->
+                            <p class="text-xs text-slate-600 italic text-center py-6">Loading active roles list...</p>
+                        </div>
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-slate-200 py-6 mt-12 text-center text-xs font-mono text-slate-500">
+            <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+                <p>© 2026 Aetheris AI. Security Console.</p>
+                <p>Private Isolation VPC Protocol.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Cover Note Display Modal -->
+    <div id="cover-modal" class="fixed inset-0 z-50 bg-slate-950/40 backdrop-filter backdrop-blur-sm hidden items-center justify-center px-6">
+        <div class="w-full max-w-2xl bg-white border border-slate-200 p-8 rounded-2xl shadow-glass-lg animate-slide-up flex flex-col max-h-[85vh]">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-6">
+                <div>
+                    <h3 id="modal-candidate-name" class="text-lg font-bold text-slate-900">Jane Doe</h3>
+                    <p id="modal-candidate-role" class="text-xs font-mono text-brand-primary">AI Workflow Architect</p>
+                </div>
+                <button onclick="closeCoverModal()" class="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-all duration-200 flex items-center justify-center cursor-pointer">
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+            </div>
+            
+            <div class="overflow-y-auto custom-scrollbar flex-1 pr-2 mb-6">
+                <p class="text-xs font-mono uppercase tracking-wider text-slate-800 font-semibold mb-2">Systems Cover Note:</p>
+                <div id="modal-cover-text" class="text-sm text-slate-600 whitespace-pre-wrap leading-relaxed bg-[#F8FAFC] border border-slate-200 rounded-xl p-4 font-mono">
+                    Candidate summary content...
+                </div>
+            </div>
+
+            <div class="flex justify-end border-t border-slate-100 pt-4 mt-auto">
+                <button onclick="closeCoverModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 px-6 py-2.5 rounded-xl font-semibold text-xs transition-all duration-200 cursor-pointer">
+                    Dismiss View
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // DOM Elements
+        const authScreen = document.getElementById('auth-screen');
+        const authForm = document.getElementById('auth-form');
+        const adminPasscode = document.getElementById('admin-passcode');
+        const authError = document.getElementById('auth-error');
+        const dashboardUi = document.getElementById('dashboard-ui');
+
+        // Metrics elements
+        const metricApplications = document.getElementById('metric-applications');
+        const metricJobs = document.getElementById('metric-jobs');
+
+        // Table & list containers
+        const applicationsTableBody = document.getElementById('applications-table-body');
+        const manageJobsList = document.getElementById('manage-jobs-list');
+
+        // Form elements
+        const addJobForm = document.getElementById('add-job-form');
+        const jobTitle = document.getElementById('job-title');
+        const jobDept = document.getElementById('job-dept');
+        const jobType = document.getElementById('job-type');
+        const jobLoc = document.getElementById('job-loc');
+        const jobExp = document.getElementById('job-exp');
+        const jobSummary = document.getElementById('job-summary');
+        const jobResponsibilities = document.getElementById('job-responsibilities');
+        const jobRequirements = document.getElementById('job-requirements');
+        const jobSalary = document.getElementById('job-salary');
+
+        // Modal elements
+        const coverModal = document.getElementById('cover-modal');
+        const modalName = document.getElementById('modal-candidate-name');
+        const modalRole = document.getElementById('modal-candidate-role');
+        const modalCover = document.getElementById('modal-cover-text');
+
+        // Global State
+        let passcodeKey = sessionStorage.getItem('admin_auth_passcode') || '';
+        let applicationsList = [];
+
+        // Check auth on load
+        window.addEventListener('DOMContentLoaded', () => {
+            if (passcodeKey) {
+                verifyAndLogin(passcodeKey);
+            }
+        });
+
+        // Auth Form submit
+        authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inputVal = adminPasscode.value.trim();
+            verifyAndLogin(inputVal);
+        });
+
+        // Logout
+        function logoutAdmin() {
+            sessionStorage.removeItem('admin_auth_passcode');
+            passcodeKey = '';
+            adminPasscode.value = '';
+            authError.classList.add('hidden');
+            dashboardUi.classList.add('hidden');
+            authScreen.classList.remove('hidden');
+        }
+
+        // Verify and log in helper
+        function verifyAndLogin(passcode) {
+            // Load stats first to verify if passcode works
+            fetch(`/api/admin/applications?passcode=${encodeURIComponent(passcode)}`)
+                .then(res => {
+                    if (res.status === 401) {
+                        throw new Error('Unauthorized');
+                    }
+                    if (!res.ok) {
+                        throw new Error('Server error');
+                    }
+                    return res.json();
+                })
+                .then(apps => {
+                    // Success!
+                    passcodeKey = passcode;
+                    sessionStorage.setItem('admin_auth_passcode', passcodeKey);
+                    
+                    // Show Dashboard
+                    authScreen.classList.add('hidden');
+                    dashboardUi.classList.remove('hidden');
+                    
+                    // Load and render all contents
+                    renderApplications(apps);
+                    loadJobs();
+                })
+                .catch(err => {
+                    console.error("Auth failed:", err);
+                    authError.classList.remove('hidden');
+                    adminPasscode.value = '';
+                    adminPasscode.focus();
+                    logoutAdmin();
+                });
+        }
+
+        // Load applications data
+        function loadApplications() {
+            if (!passcodeKey) return;
+            fetch(`/api/admin/applications?passcode=${encodeURIComponent(passcodeKey)}`)
+                .then(res => {
+                    if (res.status === 401) logoutAdmin();
+                    return res.json();
+                })
+                .then(apps => {
+                    renderApplications(apps);
+                })
+                .catch(err => console.error("Error loading apps:", err));
+        }
+
+        // Render Applications
+        function renderApplications(apps) {
+            applicationsList = apps;
+            metricApplications.textContent = apps.length;
+            
+            if (apps.length === 0) {
+                applicationsTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="text-center py-12 text-slate-500 italic">No applications received yet.</td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            applicationsTableBody.innerHTML = '';
+            apps.forEach(app => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 transition-colors border-b border-slate-100 text-xs';
+                
+                const formattedDate = new Date(app.submitted_at).toLocaleString();
+                
+                tr.innerHTML = `
+                    <td class="px-4 py-4">
+                        <div class="font-bold text-slate-900">${escapeHtml(app.name)}</div>
+                        <a href="mailto:${escapeHtml(app.email)}" class="text-[10px] font-mono text-slate-500 hover:text-brand-primary transition-colors">${escapeHtml(app.email)}</a>
+                        <div class="text-[9px] text-slate-400 font-mono mt-0.5">${formattedDate}</div>
+                    </td>
+                    <td class="px-4 py-4 font-semibold text-slate-800">${escapeHtml(app.role)}</td>
+                    <td class="px-4 py-4">
+                        <a href="${escapeHtml(app.portfolio)}" target="_blank" class="text-brand-secondary font-mono hover:underline truncate max-w-[150px] inline-block" title="${escapeHtml(app.portfolio)}">
+                            ${escapeHtml(app.portfolio)}
+                        </a>
+                    </td>
+                    <td class="px-4 py-4">
+                        <a href="/uploads/${app.resume_path}?passcode=${encodeURIComponent(passcodeKey)}" target="_blank" 
+                           class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-orange-500/10 border border-orange-500/20 text-brand-primary rounded-lg font-semibold hover:bg-brand-primary hover:text-white transition-all cursor-pointer">
+                            <span class="material-symbols-outlined text-[14px]">download</span>
+                            Resume PDF
+                        </a>
+                    </td>
+                    <td class="px-4 py-4 text-center">
+                        <button onclick="openCoverModal('${escapeJs(app.name)}', '${escapeJs(app.role)}', '${escapeJs(app.cover)}')"
+                                class="inline-flex items-center gap-1 px-2.5 py-1.5 border border-slate-200 bg-white hover:border-brand-primary text-slate-700 hover:text-brand-primary rounded-lg transition-all text-[11px] font-medium cursor-pointer">
+                            <span class="material-symbols-outlined text-[13px]">visibility</span>
+                            Read
+                        </button>
+                    </td>
+                `;
+                applicationsTableBody.appendChild(tr);
+            });
+        }
+
+        // Load Jobs
+        function downloadExcel() {
+            if (!applicationsList || applicationsList.length === 0) {
+                alert("No application data to export.");
+                return;
+            }
+            
+            // Map applications list to friendly column names for Excel
+            const data = applicationsList.map(app => ({
+                "ID": app.id,
+                "Candidate Name": app.name,
+                "Email Address": app.email,
+                "Target Position": app.role,
+                "GitHub / Portfolio": app.portfolio,
+                "Resume Filename": app.resume_path,
+                "Cover Note": app.cover,
+                "Submission Date": new Date(app.submitted_at).toLocaleString()
+            }));
+            
+            // Create Excel worksheet
+            const worksheet = XLSX.utils.json_to_sheet(data);
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, "Applications");
+            
+            // Trigger download
+            XLSX.writeFile(workbook, "Aetheris_AI_Applications.xlsx");
+        }
+
+        // Load Jobs
+        function loadJobs() {
+            fetch('/api/jobs')
+                .then(res => res.json())
+                .then(jobs => {
+                    metricJobs.textContent = jobs.length;
+                    renderManageJobs(jobs);
+                })
+                .catch(err => console.error("Error loading jobs:", err));
+        }
+
+        // Render Manage Jobs List
+        function renderManageJobs(jobs) {
+            if (jobs.length === 0) {
+                manageJobsList.innerHTML = '<p class="text-xs text-slate-500 italic text-center py-6">No open jobs on file.</p>';
+                return;
+            }
+            
+            manageJobsList.innerHTML = '';
+            jobs.forEach(job => {
+                const div = document.createElement('div');
+                div.className = 'py-3 flex justify-between items-center gap-3 border-b border-slate-100 last:border-b-0 text-xs';
+                
+                div.innerHTML = `
+                    <div class="truncate">
+                        <div class="font-bold text-slate-900 truncate">${escapeHtml(job.title)}</div>
+                        <div class="text-[10px] text-slate-500 font-mono">${escapeHtml(job.department)} • ${escapeHtml(job.location)} • ${escapeHtml(job.salary_range)}</div>
+                    </div>
+                    <button onclick="deleteJob(${job.id})" 
+                            class="p-2 border border-slate-200 hover:border-red-500 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all duration-200 cursor-pointer flex items-center justify-center" 
+                            title="Delete Job Opening">
+                        <span class="material-symbols-outlined text-[16px]">delete</span>
+                    </button>
+                `;
+                manageJobsList.appendChild(div);
+            });
+        }
+
+        // Add Job Form Submit
+        addJobForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Format responsibilities & requirements from newline separated textareas
+            const responsibilities = jobResponsibilities.value.split('\n')
+                .map(line => line.trim())
+                .filter(line => line.length > 0);
+                
+            const requirements = jobRequirements.value.split('\n')
+                .map(line => line.trim())
+                .filter(line => line.length > 0);
+                
+            const payload = {
+                title: jobTitle.value.trim(),
+                department: jobDept.value.trim(),
+                type: jobType.value,
+                location: jobLoc.value.trim(),
+                experience: jobExp.value.trim(),
+                salary_range: jobSalary.value.trim(),
+                summary: jobSummary.value.trim(),
+                responsibilities: responsibilities,
+                requirements: requirements
+            };
+            
+            fetch(`/api/jobs?passcode=${encodeURIComponent(passcodeKey)}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            })
+            .then(res => {
+                if (res.status === 401) logoutAdmin();
+                return res.json();
+            })
+            .then(res => {
+                if (res.success) {
+                    addJobForm.reset();
+                    loadJobs();
+                    alert("Position published successfully!");
+                } else {
+                    alert("Publishing failed: " + res.error);
+                }
+            })
+            .catch(err => {
+                console.error("Publishing error:", err);
+                alert("Failed to connect to backend server.");
+            });
+        });
+
+        // Delete Job Action
+        function deleteJob(jobId) {
+            if (!confirm("Are you sure you want to delete this job position? This cannot be undone.")) return;
+            
+            fetch(`/api/jobs/${jobId}?passcode=${encodeURIComponent(passcodeKey)}`, {
+                method: 'DELETE'
+            })
+            .then(res => {
+                if (res.status === 401) logoutAdmin();
+                return res.json();
+            })
+            .then(res => {
+                if (res.success) {
+                    loadJobs();
+                } else {
+                    alert("Deleting failed: " + res.error);
+                }
+            })
+            .catch(err => {
+                console.error("Deleting error:", err);
+                alert("Failed to delete position.");
+            });
+        }
+
+        // Cover Note Modal Actions
+        function openCoverModal(name, role, cover) {
+            modalName.textContent = name;
+            modalRole.textContent = role;
+            modalCover.textContent = cover;
+            coverModal.classList.remove('hidden');
+            coverModal.classList.add('flex');
+        }
+
+        function closeCoverModal() {
+            coverModal.classList.add('hidden');
+            coverModal.classList.remove('flex');
+        }
+
+        // Utility: HTML escaping
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Utility: JS escaping (for modal attributes)
+        function escapeJs(str) {
+            if (!str) return '';
+            return str
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/"/g, '\\"')
+                .replace(/\n/g, '\\n')
+                .replace(/\r/g, '\\r');
+        }
+
+        // Canvas Particle Background (matching client pages)
+        const canvas = document.getElementById('animation-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 150 };
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.8;
+                this.vy = (Math.random() - 0.5) * 0.8;
+                this.radius = Math.random() * 2 + 1;
+                this.color = Math.random() > 0.5 ? '#F97316' : '#10B981';
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0) this.x = canvas.width;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.y < 0) this.y = canvas.height;
+                if (this.y > canvas.height) this.y = 0;
+
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dx = mouse.x - this.x;
+                    const dy = mouse.y - this.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < mouse.radius) {
+                        const force = (mouse.radius - distance) / mouse.radius;
+                        const angle = Math.atan2(dy, dx);
+                        const forceX = Math.cos(angle) * force * 0.6;
+                        const forceY = Math.sin(angle) * force * 0.6;
+                        this.x -= forceX;
+                        this.y -= forceY;
+                    }
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(80, Math.floor((canvas.width * canvas.height) / 18000));
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function connectParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 110) {
+                        const alpha = ((110 - distance) / 110) * 0.22;
+                        const baseColor = particles[i].color === '#F97316' ? '249, 115, 22' : '16, 185, 129';
+                        
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(${baseColor}, ${alpha})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+                    }
+                }
+
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dx = particles[i].x - mouse.x;
+                    const dy = particles[i].y - mouse.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < mouse.radius) {
+                        const alpha = ((mouse.radius - distance) / mouse.radius) * 0.22;
+                        const baseColor = particles[i].color === '#F97316' ? '249, 115, 22' : '16, 185, 129';
+                        
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.strokeStyle = `rgba(${baseColor}, ${alpha})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            connectParticles();
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        animate();
+    </script>
+</body>
+</html>

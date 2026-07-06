@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html class="light scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Aetheris AI | Enterprise Cognitive Systems &amp; Custom Agents</title>
+    <meta name="description" content="Aetheris AI engineers custom autonomous agent workflows, enterprise RAG search engines, and fine-tuned LLM applications for scale."/>
+    <meta name="keywords" content="Aetheris AI, enterprise AI agents, custom cognitive workflows, autonomous software, vector search, RAG optimization, LLM adapters, secure sandbox, local models"/>
+    <meta name="robots" content="index, follow"/>
+    <link rel="canonical" href="https://aetheris.ai/"/>
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website"/>
+    <meta property="og:url" content="https://aetheris.ai/"/>
+    <meta property="og:title" content="Aetheris AI | Enterprise Cognitive Systems &amp; Custom Agents"/>
+    <meta property="og:description" content="Aetheris AI engineers custom autonomous agent workflows, enterprise RAG search engines, and fine-tuned LLM applications for scale."/>
+    <meta property="og:image" content="https://aetheris.ai/questly_hero_section.png"/>
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image"/>
+    <meta property="twitter:url" content="https://aetheris.ai/"/>
+    <meta property="twitter:title" content="Aetheris AI | Enterprise Cognitive Systems &amp; Custom Agents"/>
+    <meta property="twitter:description" content="Aetheris AI engineers custom autonomous agent workflows, enterprise RAG search engines, and fine-tuned LLM applications for scale."/>
+    <meta property="twitter:image" content="https://aetheris.ai/questly_hero_section.png"/>
+    
+    <!-- JSON-LD Structured Data Organization Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Aetheris AI",
+      "url": "https://aetheris.ai",
+      "logo": "https://aetheris.ai/questly_hero_section.png",
+      "description": "Aetheris AI engineers custom autonomous agent workflows, enterprise RAG search engines, and fine-tuned LLM applications for scale.",
+      "sameAs": [
+        "https://github.com/aetheris-ai"
+      ]
+    }
+    </script>
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <!-- Google Fonts: Inter as per master design system guidelines -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind CSS with configuration mapped to the resolved MASTER.md tokens -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: "#F97316",    // Solid Orange
+                            secondary: "#10B981",  // Solid Emerald Green
+                            bgDark: "#F8FAFC",     // Solid Light Slate
+                            bgCard: "#FFFFFF",     // Solid White
+                            border: "#E2E8F0",     // Solid Border
+                        }
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                        mono: ["JetBrains Mono", "monospace"]
+                    },
+                    boxShadow: {
+                        'glass-sm': '0 2px 8px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.6)',
+                        'glass-md': '0 8px 20px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8)',
+                        'glass-lg': '0 16px 32px rgba(0, 0, 0, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9)'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @keyframes slide-up {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-slide-up {
+            animation: slide-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        /* Glass Panel base class - Solid white fills with high blur */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid #E2E8F0;
+        }
+        
+        /* Solid borders on hover (No gradients) */
+        .glass-glow-hover {
+            transition: all 200ms ease;
+        }
+        .glass-glow-hover:hover {
+            border-color: #F97316;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            transform: translateY(-2px);
+        }
+        
+        /* Form focus triggers */
+        input:focus, textarea:focus, select:focus {
+            outline: none !important;
+            border-color: #F97316 !important;
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15) !important;
+        }
+
+        /* Custom scrollbar for console */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.02);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        /* Hide scrollbars utility class */
+        .scrollbar-none::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-none {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-700 font-sans antialiased custom-scrollbar relative">
+
+    <!-- Interactive Canvas Particle Background -->
+    <canvas id="animation-canvas" class="fixed inset-0 z-0 pointer-events-none opacity-40"></canvas>
+
+    <!-- Navigation Header -->
+    <nav class="fixed top-0 w-full z-50 glass-panel border-b border-slate-200 h-20 flex items-center">
+        <div class="max-w-7xl mx-auto px-6 w-full flex justify-between items-center">
+            
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group cursor-pointer" aria-label="Aetheris AI Home">
+                <div class="relative w-10 h-10 flex items-center justify-center">
+                    <div class="absolute inset-0 bg-brand-secondary rounded-xl group-hover:rotate-12 transition-transform duration-300"></div>
+                    <div class="absolute inset-[2px] bg-[#F8FAFC] rounded-[10px] flex items-center justify-center">
+                        <span class="material-symbols-outlined text-brand-primary text-[20px]">psychology</span>
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-lg leading-tight tracking-wider text-slate-900 group-hover:text-brand-primary transition-colors">AETHERIS AI</span>
+                    <span class="text-[10px] uppercase font-mono tracking-widest text-brand-secondary">Cognitive Systems</span>
+                </div>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#services" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors cursor-pointer">Services</a>
+                <a href="#console" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors cursor-pointer">Orchestrator</a>
+                <a href="#tech" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors cursor-pointer">Stack</a>
+                <a href="#case-studies" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors cursor-pointer">Cases</a>
+                <a href="careers.html" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors cursor-pointer">Careers</a>
+                <a href="#contact" class="bg-brand-primary hover:bg-orange-600 text-white px-6 py-2.5 rounded-xl text-sm font-semibold shadow-glass-sm hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer">
+                    Book Consultation
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger -->
+            <button class="md:hidden p-2 text-slate-900 hover:text-brand-primary transition-colors cursor-pointer" id="mobile-menu-btn" aria-label="Toggle Menu">
+                <span class="material-symbols-outlined text-[28px]">menu</span>
+            </button>
+        </div>
+        
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden absolute top-20 left-0 w-full bg-[#F8FAFC]/98 border-b border-slate-200 p-6 flex flex-col gap-4 md:hidden z-50 shadow-glass-lg">
+            <a href="#services" class="mobile-nav-link text-lg font-medium text-slate-600 hover:text-slate-900 py-2 cursor-pointer">Services</a>
+            <a href="#console" class="mobile-nav-link text-lg font-medium text-slate-600 hover:text-slate-900 py-2 cursor-pointer">Orchestrator</a>
+            <a href="#tech" class="mobile-nav-link text-lg font-medium text-slate-600 hover:text-slate-900 py-2 cursor-pointer">Stack</a>
+            <a href="#case-studies" class="mobile-nav-link text-lg font-medium text-slate-600 hover:text-slate-900 py-2 cursor-pointer">Cases</a>
+            <a href="careers.html" class="mobile-nav-link text-lg font-medium text-slate-600 hover:text-slate-900 py-2 cursor-pointer">Careers</a>
+            <a href="#contact" class="bg-brand-primary text-white text-center py-3.5 rounded-xl text-base font-semibold mt-2 cursor-pointer">
+                Book Consultation
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 pt-20">
+
+        <!-- Hero Section: AI Personalization Landing Pattern (Step 1: Dynamic Hero) -->
+        <section class="relative min-h-[90vh] flex flex-col items-center justify-center py-16 md:py-20 px-6 max-w-7xl mx-auto text-center">
+
+            <!-- Headline -->
+            <h1 class="animate-slide-up font-bold text-3xl sm:text-4xl md:text-6xl lg:text-7xl leading-[1.1] tracking-tight text-slate-900 mb-6 max-w-5xl">
+                Engineering Custom <span class="text-brand-primary">AI Agents</span> for Enterprise Scale
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="animate-slide-up text-base md:text-lg lg:text-xl text-slate-600 mb-10 max-w-3xl leading-relaxed" style="animation-delay: 0.1s;">
+                Aetheris AI designs, fine-tunes, and deploys high-fidelity cognitive workflows, semantic search indexes, and task-specific model adapters. We wrap state-of-the-art intelligence in secure, enterprise-grade software.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="animate-slide-up flex flex-col sm:flex-row gap-4 justify-center items-center mb-16 w-full sm:w-auto" style="animation-delay: 0.2s;">
+                <a href="#contact" class="w-full sm:w-auto px-8 py-4 bg-brand-primary hover:bg-orange-600 text-white font-bold rounded-xl shadow-glass-md hover:scale-[1.02] active:scale-95 transition-all duration-200 text-center flex items-center justify-center gap-2 cursor-pointer">
+                    <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                    Schedule AI Assessment
+                </a>
+                <a href="#console" class="w-full sm:w-auto px-8 py-4 bg-white hover:bg-slate-50 border border-brand-secondary text-brand-secondary font-bold rounded-xl hover:scale-[1.02] active:scale-95 transition-all duration-200 text-center flex items-center justify-center gap-2 cursor-pointer shadow-sm">
+                    <span class="material-symbols-outlined text-[20px]">terminal</span>
+                    Interactive Demo
+                </a>
+            </div>
+
+            <!-- Interactive Architecture Generator Bar -->
+            <div class="animate-slide-up w-full max-w-4xl glass-panel p-2.5 rounded-2xl shadow-glass-lg focus-within:ring-2 focus-within:ring-brand-primary/50 transition-all duration-200" style="animation-delay: 0.3s;">
+                <div class="flex flex-col md:flex-row items-center gap-2 w-full">
+                    <div class="flex items-center gap-3 px-4 w-full md:w-auto py-2 md:py-0 border-b md:border-b-0 border-slate-200">
+                        <span class="material-symbols-outlined text-brand-primary">psychology</span>
+                        <span class="text-xs uppercase font-mono tracking-widest text-slate-500 whitespace-nowrap">Input Scope:</span>
+                    </div>
+                    <div class="flex-1 w-full relative">
+                        <input id="prompt-input" type="text" 
+                               class="w-full bg-transparent border-none text-sm focus:ring-0 text-slate-900 placeholder:text-slate-400 px-4 py-2.5 font-mono cursor-text" 
+                               placeholder="e.g., 'Optimize customer service agents' or click suggestions..."/>
+                    </div>
+                    <button id="generate-btn" class="w-full md:w-auto bg-brand-secondary hover:bg-emerald-600 text-white font-bold px-7 py-3 rounded-xl text-sm transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-glass-sm">
+                        <span class="material-symbols-outlined text-base">send</span>
+                        Simulate Architecture
+                    </button>
+                </div>
+                <!-- Suggestions chips: Horizontal scroll on mobile -->
+                <div class="flex flex-nowrap overflow-x-auto gap-2 px-4 py-3 border-t border-slate-200 mt-2 justify-start items-center w-full scrollbar-none">
+                    <span class="text-[10px] uppercase font-mono text-slate-500 mr-2 whitespace-nowrap">Quick Presets:</span>
+                    <button class="suggestion-chip text-[11px] font-mono bg-white hover:bg-brand-primary/10 border border-slate-200 hover:border-brand-primary/50 text-slate-600 hover:text-brand-primary px-3.5 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap flex-shrink-0" data-prompt="Design an autonomous sales agent workflow with self-correction">
+                        Autonomous Sales Agent
+                    </button>
+                    <button class="suggestion-chip text-[11px] font-mono bg-white hover:bg-brand-primary/10 border border-slate-200 hover:border-brand-primary/50 text-slate-600 hover:text-brand-primary px-3.5 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap flex-shrink-0" data-prompt="Build a low-latency enterprise QA bot from 50,000 PDF documents">
+                        Multi-Doc RAG Pipeline
+                    </button>
+                    <button class="suggestion-chip text-[11px] font-mono bg-white hover:bg-brand-primary/10 border border-slate-200 hover:border-brand-primary/50 text-slate-600 hover:text-brand-primary px-3.5 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap flex-shrink-0" data-prompt="Fine-tune Llama-3-70B on our custom financial API data format">
+                        Llama-3 Fine-Tuning
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic AI Orchestrator Console Section -->
+        <section id="console" class="py-12 md:py-20 max-w-7xl mx-auto px-4 md:px-6 rounded-3xl border border-slate-200 shadow-glass-lg my-10 overflow-hidden relative bg-[#F1F5F9]">
+            
+            <div class="mb-10 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h2 class="font-bold text-3xl md:text-4xl text-slate-900 mb-3 tracking-tight">
+                        Interactive Agent Orchestrator
+                    </h2>
+                    <p class="text-slate-600 max-w-2xl text-sm md:text-base leading-relaxed">
+                        Execute a simulation node or submit a custom scope request above to visualize how our proprietary multi-agent orchestrator evaluates tasks, updates memory indexes, and corrects errors in real-time.
+                    </p>
+                </div>
+                <!-- Status indicators -->
+                <div class="flex items-center justify-center md:justify-end gap-4 bg-white border border-slate-200 p-3 rounded-xl font-mono text-xs shadow-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="text-slate-600">System: <span class="text-emerald-600 font-bold">ONLINE</span></span>
+                    </div>
+                    <div class="w-[1px] h-4 bg-slate-200"></div>
+                    <div class="text-slate-600">Sandbox: <span class="text-brand-primary font-bold">NODE_RUNNING</span></div>
+                </div>
+            </div>
+
+            <!-- Orchestrator Console Body -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                
+                <!-- Left Panel: Nodes / Core Abstractions (Horizontal scroll on mobile, vertical stack on desktop) -->
+                <div class="lg:col-span-3 flex flex-col gap-3">
+                    <span class="text-[10px] uppercase font-mono tracking-widest text-slate-500 px-2 hidden lg:block">Core Architectures</span>
+                    
+                    <div class="flex flex-row overflow-x-auto gap-2 pb-2 scrollbar-none lg:flex-col lg:overflow-x-visible lg:pb-0 w-full">
+                        <button class="node-tab active flex items-start gap-3.5 p-4 rounded-xl border transition-all text-left bg-white border-brand-primary text-slate-900 shadow-sm group cursor-pointer flex-shrink-0 w-60 lg:w-auto" data-node="rag">
+                            <span class="material-symbols-outlined text-brand-primary text-[22px] group-hover:scale-110 transition-transform">database</span>
+                            <div>
+                                <p class="font-bold text-sm">Cognitive RAG Engine</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Semantic search &amp; memory</p>
+                            </div>
+                        </button>
+                        
+                        <button class="node-tab flex items-start gap-3.5 p-4 rounded-xl border border-slate-200 hover:border-brand-secondary/35 transition-all text-left bg-white/40 hover:bg-white text-slate-600 hover:text-slate-900 group cursor-pointer flex-shrink-0 w-60 lg:w-auto" data-node="agents">
+                            <span class="material-symbols-outlined text-brand-secondary text-[22px] group-hover:scale-110 transition-transform">schema</span>
+                            <div>
+                                <p class="font-bold text-sm">Agentic Workflows</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Self-correcting task loops</p>
+                            </div>
+                        </button>
+                        
+                        <button class="node-tab flex items-start gap-3.5 p-4 rounded-xl border border-slate-200 hover:border-brand-primary/35 transition-all text-left bg-white/40 hover:bg-white text-slate-600 hover:text-slate-900 group cursor-pointer flex-shrink-0 w-60 lg:w-auto" data-node="finetune">
+                            <span class="material-symbols-outlined text-brand-primary text-[22px] group-hover:scale-110 transition-transform">model_training</span>
+                            <div>
+                                <p class="font-bold text-sm">Model Fine-Tuner</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Weight training &amp; alignment</p>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Controller panel -->
+                    <div class="p-4 bg-white/70 border border-slate-200 rounded-xl flex flex-col gap-3">
+                        <span class="text-xs uppercase font-mono tracking-widest text-slate-500">Execution Controller</span>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-slate-500">Frequency Load</span>
+                            <span id="load-val" class="text-xs font-mono text-brand-primary font-bold">14.2 ops/s</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                            <div id="load-bar" class="bg-brand-secondary h-full rounded-full transition-all duration-1000" style="width: 45%;"></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 mt-2">
+                            <button id="btn-run-sim" class="bg-brand-secondary hover:bg-emerald-600 text-white text-xs font-bold py-2.5 px-3 rounded-lg transition-colors flex items-center justify-center gap-1 cursor-pointer shadow-sm">
+                                <span class="material-symbols-outlined text-xs">play_arrow</span> Execute Run
+                            </button>
+                            <button id="btn-clear-console" class="bg-white hover:bg-slate-50 text-slate-500 hover:text-slate-800 text-xs font-mono py-2.5 px-3 rounded-lg transition-colors cursor-pointer border border-slate-300 shadow-sm">
+                                Clear log
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Panel: Terminal Output (Live Trace stdout) -->
+                <div class="lg:col-span-6 flex flex-col border border-slate-300 rounded-2xl bg-[#0A0E17] overflow-hidden shadow-glass-md">
+                    <!-- Console Titlebar -->
+                    <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 bg-[#E2E8F0]">
+                        <div class="flex items-center gap-2">
+                            <div class="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></div>
+                            <span class="text-xs font-mono text-slate-700 ml-2 flex items-center gap-1.5">
+                                <span class="material-symbols-outlined text-[13px] text-brand-primary">terminal</span> 
+                                execution_log.stdout
+                            </span>
+                        </div>
+                        <span id="console-status" class="text-[10px] font-mono text-emerald-700 bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded uppercase font-semibold">Running</span>
+                    </div>
+
+                    <!-- Console stdout area -->
+                    <div id="console-output" class="flex-1 p-5 font-mono text-[12px] text-slate-300 min-h-[260px] max-h-[320px] lg:min-h-[350px] lg:max-h-[450px] overflow-y-auto custom-scrollbar flex flex-col gap-2.5 bg-[#05030a]">
+                        <!-- Output messages inserted dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Right Panel: Telemetry Stats (2x2 grid on mobile/tablet, single list on desktop) -->
+                <div class="lg:col-span-3 flex flex-col justify-between gap-4">
+                    <span class="text-xs uppercase font-mono tracking-widest text-slate-500 px-2">Performance Metrics</span>
+                    
+                    <div class="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-1 lg:flex lg:flex-col lg:justify-between lg:gap-4 h-full">
+                        <div class="p-4 md:p-5 border border-slate-200 rounded-xl bg-white flex flex-col shadow-sm">
+                            <span class="text-[10px] text-slate-500 font-mono uppercase tracking-wider">Token Velocity</span>
+                            <div class="flex items-baseline gap-1 md:gap-2 mt-2">
+                                <h3 id="stat-tps" class="text-2xl md:text-3xl font-extrabold text-slate-900 font-mono">128.4</h3>
+                                <span class="text-xs font-mono text-brand-primary">t/sec</span>
+                            </div>
+                            <div class="mt-1 md:mt-2 text-[10px] md:text-[11px] text-emerald-600 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[12px] hidden sm:inline">trending_up</span> Optimized
+                            </div>
+                        </div>
+
+                        <div class="p-4 md:p-5 border border-slate-200 rounded-xl bg-white flex flex-col shadow-sm">
+                            <span class="text-[10px] text-slate-500 font-mono uppercase tracking-wider">Search Latency</span>
+                            <div class="flex items-baseline gap-1 md:gap-2 mt-2">
+                                <h3 id="stat-latency" class="text-2xl md:text-3xl font-extrabold text-slate-900 font-mono">14.8</h3>
+                                <span class="text-xs font-mono text-brand-secondary">ms</span>
+                            </div>
+                            <div class="mt-1 md:mt-2 text-[10px] md:text-[11px] text-brand-secondary flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[12px] hidden sm:inline">bolt</span> Sub-linear
+                            </div>
+                        </div>
+
+                        <div class="p-4 md:p-5 border border-slate-200 rounded-xl bg-white flex flex-col shadow-sm">
+                            <span class="text-[10px] text-slate-500 font-mono uppercase tracking-wider">RAG Accuracy</span>
+                            <div class="flex items-baseline gap-1 md:gap-2 mt-2">
+                                <h3 id="stat-accuracy" class="text-2xl md:text-3xl font-extrabold text-slate-900 font-mono">99.8%</h3>
+                                <span class="text-xs font-mono text-brand-primary">score</span>
+                            </div>
+                            <div class="mt-1 md:mt-2 text-[10px] md:text-[11px] text-brand-primary flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[12px] hidden sm:inline">check_circle</span> Active
+                            </div>
+                        </div>
+
+                        <div class="p-4 md:p-5 border border-slate-200 rounded-xl bg-white flex flex-col shadow-sm">
+                            <span class="text-[10px] text-slate-500 font-mono uppercase tracking-wider">Cost / Run</span>
+                            <div class="flex items-baseline gap-1 md:gap-2 mt-2">
+                                <h3 id="stat-cost" class="text-2xl md:text-3xl font-extrabold text-slate-900 font-mono">$0.0014</h3>
+                                <span class="text-xs font-mono text-slate-500">USD</span>
+                            </div>
+                            <div class="mt-1 md:mt-2 text-[10px] md:text-[11px] text-slate-400 font-mono">
+                                Estimated load
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Services Showcase Grid Section (Step 2: Relevant Features) -->
+        <section id="services" class="py-24 max-w-7xl mx-auto px-6 relative">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-brand-primary/10 border border-brand-primary/20 rounded-full text-xs font-mono uppercase tracking-widest text-brand-primary mb-4">
+                    <span>Expert AI Capabilities</span>
+                </div>
+                <h2 class="font-bold text-3xl md:text-5xl text-slate-900 mb-4 tracking-tight">
+                    Custom Cognitive Software Services
+                </h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-base leading-relaxed">
+                    We build fully integrated systems optimized for security, low-latency, and data privacy. Your organization owns the code, adapters, and fine-tuned weights.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Service 1 -->
+                <div class="glass-panel p-8 rounded-2xl glass-glow-hover flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="w-12 h-12 bg-brand-primary/10 border border-brand-primary/30 rounded-xl flex items-center justify-center mb-6">
+                            <span class="material-symbols-outlined text-brand-primary text-[28px] animate-pulse">schema</span>
+                        </div>
+                        <h3 class="font-bold text-xl md:text-2xl text-slate-900 mb-3 tracking-tight">
+                            Autonomous AI Agents &amp; Workflows
+                        </h3>
+                        <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-6">
+                            Coordinate self-correcting agent chains across internal databases, APIs, and business systems. We design system bounds that retry failures and guarantee process outputs with human-in-the-loop triggers.
+                        </p>
+                        <ul class="space-y-2 text-xs font-mono text-slate-600 mb-8" aria-label="Workflow features">
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-emerald-600 text-sm">check_circle</span> Multi-agent orchestrators (CrewAI, Autogen)
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-emerald-600 text-sm">check_circle</span> State preservation &amp; execution checkpoint loops
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-emerald-600 text-sm">check_circle</span> Human authorization layers for transactional nodes
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="text-sm font-semibold text-brand-primary hover:text-orange-600 transition-colors flex items-center gap-1.5 self-start cursor-pointer">
+                        Explore Agents <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-panel p-8 rounded-2xl glass-glow-hover flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="w-12 h-12 bg-brand-secondary/10 border border-brand-secondary/30 rounded-xl flex items-center justify-center mb-6">
+                            <span class="material-symbols-outlined text-brand-secondary text-[28px]">find_in_page</span>
+                        </div>
+                        <h3 class="font-bold text-xl md:text-2xl text-slate-900 mb-3 tracking-tight">
+                            Enterprise RAG &amp; Cognitive Search
+                        </h3>
+                        <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-6">
+                            Link raw unstructured enterprise data (PDFs, docs, communications) to conversational models. We build multi-tiered retrieval frameworks using hybrid search indexes, cross-encoders, and metadata filtration.
+                        </p>
+                        <ul class="space-y-2 text-xs font-mono text-slate-600 mb-8" aria-label="RAG features">
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-brand-secondary text-sm">check_circle</span> Hybrid vector/keyword indexing (Qdrant, Pinecone)
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-brand-secondary text-sm">check_circle</span> Context compression and reranking (Cohere, Cross-Encoder)
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-brand-secondary text-sm">check_circle</span> Role-based access control (RBAC) vector security
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="text-sm font-semibold text-brand-primary hover:text-brand-secondary transition-colors flex items-center gap-1.5 self-start cursor-pointer">
+                        Explore RAG <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-panel p-8 rounded-2xl glass-glow-hover flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="w-12 h-12 bg-brand-primary/10 border border-brand-primary/30 rounded-xl flex items-center justify-center mb-6">
+                            <span class="material-symbols-outlined text-brand-primary text-[28px]">model_training</span>
+                        </div>
+                        <h3 class="font-bold text-xl md:text-2xl text-slate-900 mb-3 tracking-tight">
+                            Custom Weights &amp; Model Fine-Tuning
+                        </h3>
+                        <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-6">
+                            When APIs are cost-prohibitive, we train task-specific open-weights models (Llama, Qwen, Mistral) on your internal data structures to ensure high output fidelity, privacy compliance, and low latency.
+                        </p>
+                        <ul class="space-y-2 text-xs font-mono text-slate-600 mb-8" aria-label="Fine-tuning features">
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-brand-primary text-sm">check_circle</span> PEFT (LoRA, QLoRA) and full parameters alignment
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-brand-primary text-sm">check_circle</span> Synthetic dataset engineering and safety alignment
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-brand-primary text-sm">check_circle</span> Model quantization and edge inference (vLLM, GGUF)
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="text-sm font-semibold text-brand-primary hover:text-orange-600 transition-colors flex items-center gap-1.5 self-start cursor-pointer">
+                        Explore Fine-Tuning <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="glass-panel p-8 rounded-2xl glass-glow-hover flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="w-12 h-12 bg-brand-secondary/10 border border-brand-secondary/30 rounded-xl flex items-center justify-center mb-6">
+                            <span class="material-symbols-outlined text-brand-secondary text-[28px]">token</span>
+                        </div>
+                        <h3 class="font-bold text-xl md:text-2xl text-slate-900 mb-3 tracking-tight">
+                            Full-Stack AI Application Engineering
+                        </h3>
+                        <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-6">
+                            We architect the full product envelope around models: high-speed streaming controllers, user-friendly chats, cost monitoring dashboards, and robust orchestrators hosted on private cloud instances.
+                        </p>
+                        <ul class="space-y-2 text-xs font-mono text-slate-600 mb-8" aria-label="App features">
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-emerald-600 text-sm">check_circle</span> React/TypeScript custom interface components
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-emerald-600 text-sm">check_circle</span> Python FastAPI streaming APIs and workers
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-emerald-600 text-sm">check_circle</span> Scalable Kubernetes &amp; Docker container clusters
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="text-sm font-semibold text-brand-primary hover:text-emerald-600 transition-colors flex items-center gap-1.5 self-start cursor-pointer">
+                        Explore Full-Stack <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Our Development Process (With vertical line indicator on mobile) -->
+        <section class="py-20 border-y border-slate-200 relative overflow-hidden bg-[#F1F5F9] shadow-inner">
+            
+            <div class="max-w-7xl mx-auto px-6 text-slate-700">
+                <div class="text-center mb-16 animate-slide-up">
+                    <h2 class="font-bold text-3xl md:text-4xl text-slate-900 mb-4 tracking-tight">
+                        Our Architectural Methodology
+                    </h2>
+                    <p class="text-slate-600 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
+                        We deploy a structured process that starts with data schema inspection and ends with private cloud deployment.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-6 relative">
+                    <!-- Progress Line (Desktop) -->
+                    <div class="hidden md:block absolute top-[40px] left-[50px] right-[50px] h-[1px] bg-brand-primary opacity-35 z-0"></div>
+                    
+                    <!-- Progress Line (Mobile) - Aligns with the circles left side -->
+                    <div class="md:hidden absolute top-[40px] bottom-[40px] left-[48px] w-[2px] bg-brand-primary opacity-25 z-0"></div>
+                    
+                    <!-- Step 1 -->
+                    <div class="p-6 bg-white border border-slate-200 rounded-xl relative z-10 flex flex-row md:flex-col items-center md:items-center text-left md:text-center gap-4 md:gap-0 shadow-sm hover:border-brand-primary/45 transition-colors duration-300">
+                        <div class="w-12 h-12 bg-[#F8FAFC] border-2 border-brand-primary rounded-full flex items-center justify-center font-mono font-bold text-brand-primary flex-shrink-0 mb-0 md:mb-4">
+                            01
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-slate-900 text-lg mb-1 md:mb-2">Discovery &amp; Audit</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Analyze API dependencies, unstructured file layouts, performance expectations, and security policies to scope the cognitive bounds.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="p-6 bg-white border border-slate-200 rounded-xl relative z-10 flex flex-row md:flex-col items-center md:items-center text-left md:text-center gap-4 md:gap-0 shadow-sm hover:border-brand-secondary/45 transition-colors duration-300">
+                        <div class="w-12 h-12 bg-[#F8FAFC] border-2 border-brand-secondary rounded-full flex items-center justify-center font-mono font-bold text-brand-secondary flex-shrink-0 mb-0 md:mb-4">
+                            02
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-slate-900 text-lg mb-1 md:mb-2">Architecting &amp; RAG</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Draft prompt nodes, vector schemas, custom memory trees, metadata filtration models, and workflow routes for peer review.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="p-6 bg-white border border-slate-200 rounded-xl relative z-10 flex flex-row md:flex-col items-center md:items-center text-left md:text-center gap-4 md:gap-0 shadow-sm hover:border-brand-primary/45 transition-colors duration-300">
+                        <div class="w-12 h-12 bg-[#F8FAFC] border-2 border-brand-primary rounded-full flex items-center justify-center font-mono font-bold text-brand-primary flex-shrink-0 mb-0 md:mb-4">
+                            03
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-slate-900 text-lg mb-1 md:mb-2">Fine-Tuning &amp; APIs</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Curate training datasets, fine-tune open model weights, wrap services in streaming APIs, and design custom user interface blocks.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="p-6 bg-white border border-slate-200 rounded-xl relative z-10 flex flex-row md:flex-col items-center md:items-center text-left md:text-center gap-4 md:gap-0 shadow-sm hover:border-emerald-500/45 transition-colors duration-300">
+                        <div class="w-12 h-12 bg-[#F8FAFC] border-2 border-emerald-500 rounded-full flex items-center justify-center font-mono font-bold text-emerald-500 flex-shrink-0 mb-0 md:mb-4">
+                            04
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-slate-900 text-lg mb-1 md:mb-2">Deployment &amp; VPC</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Run hallucination tests, monitor token usage, deploy docker instances inside your private cloud VPC, and transfer weights ownership.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Stack Section -->
+        <section id="tech" class="py-24 max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-bold text-3xl md:text-4xl text-slate-900 mb-4 tracking-tight">
+                    Our Production Technology Stack
+                </h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+                    We leverage and extend industry-standard, secure frameworks to ensure absolute ownership of datasets and operational speed.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                <!-- Tech Card 1 -->
+                <div class="p-5 border border-slate-200 rounded-xl bg-white flex flex-col items-center justify-center text-center glass-glow-hover group cursor-pointer shadow-sm animate-slide-up">
+                    <span class="material-symbols-outlined text-[36px] text-brand-primary mb-2 group-hover:scale-110 transition-transform">code</span>
+                    <span class="text-sm font-bold text-slate-800">Python / Pydantic</span>
+                    <span class="text-[10px] font-mono text-slate-400 mt-1">Core Logic &amp; Schemas</span>
+                </div>
+                <!-- Tech Card 2 -->
+                <div class="p-5 border border-slate-200 rounded-xl bg-white flex flex-col items-center justify-center text-center glass-glow-hover group cursor-pointer shadow-sm animate-slide-up" style="animation-delay: 0.05s;">
+                    <span class="material-symbols-outlined text-[36px] text-brand-secondary mb-2 group-hover:scale-110 transition-transform">storage</span>
+                    <span class="text-sm font-bold text-slate-800">Qdrant / Pinecone</span>
+                    <span class="text-[10px] font-mono text-slate-400 mt-1">Vector Search Engines</span>
+                </div>
+                <!-- Tech Card 3 -->
+                <div class="p-5 border border-slate-200 rounded-xl bg-white flex flex-col items-center justify-center text-center glass-glow-hover group cursor-pointer shadow-sm animate-slide-up" style="animation-delay: 0.1s;">
+                    <span class="material-symbols-outlined text-[36px] text-brand-primary mb-2 group-hover:scale-110 transition-transform">memory</span>
+                    <span class="text-sm font-bold text-slate-800">PyTorch / PyG</span>
+                    <span class="text-[10px] font-mono text-slate-400 mt-1">Weights Optimization</span>
+                </div>
+                <!-- Tech Card 4 -->
+                <div class="p-5 border border-slate-200 rounded-xl bg-white flex flex-col items-center justify-center text-center glass-glow-hover group cursor-pointer shadow-sm animate-slide-up" style="animation-delay: 0.15s;">
+                    <span class="material-symbols-outlined text-[36px] text-emerald-600 mb-2 group-hover:scale-110 transition-transform">api</span>
+                    <span class="text-sm font-bold text-slate-800">FastAPI / Node.js</span>
+                    <span class="text-[10px] font-mono text-slate-400 mt-1">Streaming API layers</span>
+                </div>
+                <!-- Tech Card 5 -->
+                <div class="p-5 border border-slate-200 rounded-xl bg-white flex flex-col items-center justify-center text-center glass-glow-hover group cursor-pointer shadow-sm animate-slide-up" style="animation-delay: 0.2s;">
+                    <span class="material-symbols-outlined text-[36px] text-brand-primary mb-2 group-hover:scale-110 transition-transform">cloud</span>
+                    <span class="text-sm font-bold text-slate-800">AWS / GCP GPUs</span>
+                    <span class="text-[10px] font-mono text-slate-400 mt-1">Instance Orchestration</span>
+                </div>
+                <!-- Tech Card 6 -->
+                <div class="p-5 border border-slate-200 rounded-xl bg-white flex flex-col items-center justify-center text-center glass-glow-hover group cursor-pointer shadow-sm animate-slide-up" style="animation-delay: 0.25s;">
+                    <span class="material-symbols-outlined text-[36px] text-brand-secondary mb-2 group-hover:scale-110 transition-transform">lock</span>
+                    <span class="text-sm font-bold text-slate-800">VPC Isolation</span>
+                    <span class="text-[10px] font-mono text-slate-400 mt-1">Data Sovereignty</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Case Studies Section (Step 3: Testimonials & Case Studies) -->
+        <section id="case-studies" class="py-20 border-t border-slate-200 relative bg-[#F1F5F9] shadow-inner">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-brand-primary/10 border border-brand-primary/20 rounded-full text-xs font-mono uppercase tracking-widest text-brand-primary mb-4">
+                        <span>Success Metrics</span>
+                    </div>
+                    <h2 class="font-bold text-3xl md:text-4xl text-slate-900 mb-4 tracking-tight">
+                        Proven Production Impact Cases
+                    </h2>
+                    <p class="text-slate-600 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
+                        Read how our customized cognitive architectures drove operational savings and unlocked capacity for real industries.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Case Study 1 -->
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden glass-glow-hover shadow-sm">
+                        <div class="p-8">
+                            <span class="text-xs font-mono text-brand-primary uppercase tracking-wider">FINANCIAL SERVICES</span>
+                            <h3 class="font-bold text-xl md:text-2xl text-slate-900 mt-2 mb-4 tracking-tight">
+                                AlphaFinance: Automated Investment Research Analyst
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                We designed a specialized RAG engine that processes 10-K filings, news, and cashflow charts to extract core risks and generate comprehensive investment briefs.
+                            </p>
+                            <!-- Highlight stats -->
+                            <div class="grid grid-cols-2 gap-4 border-t border-slate-100 pt-6 mt-6">
+                                <div>
+                                    <span class="text-xs text-slate-500 uppercase tracking-wider block font-mono">Research Velocity</span>
+                                    <span class="text-2xl font-extrabold text-brand-primary font-mono">14x Faster</span>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-500 uppercase tracking-wider block font-mono">Retrieval Accuracy</span>
+                                    <span class="text-2xl font-extrabold text-emerald-600 font-mono">99.4%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Case Study 2 -->
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden glass-glow-hover shadow-sm">
+                        <div class="p-8">
+                            <span class="text-xs font-mono text-brand-secondary uppercase tracking-wider">LOGISTICS &amp; ERP</span>
+                            <h3 class="font-bold text-xl md:text-2xl text-slate-900 mt-2 mb-4 tracking-tight">
+                                OmniCorp: Multi-Agent Customer Support Swarm
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                We engineered a self-correcting orchestrator workflow that coordinates Salesforce CRM calls, delivery updates, and issue diagnostics to answer customer inquiries.
+                            </p>
+                            <!-- Highlight stats -->
+                            <div class="grid grid-cols-2 gap-4 border-t border-slate-100 pt-6 mt-6">
+                                <div>
+                                    <span class="text-xs text-slate-500 uppercase tracking-wider block font-mono">Deflection Rate</span>
+                                    <span class="text-2xl font-extrabold text-brand-primary font-mono">72% deflected</span>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-500 uppercase tracking-wider block font-mono">Estimated Savings</span>
+                                    <span class="text-2xl font-extrabold text-emerald-400 font-mono">$1.8M / year</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action / Contact Form Section (Step 4: Smart CTA) -->
+        <section id="contact" class="py-24 max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Info Text -->
+                <div class="lg:col-span-5 flex flex-col">
+                    <span class="text-xs font-mono text-brand-primary uppercase tracking-wider mb-3">AI Assessment Run</span>
+                    <h2 class="font-bold text-3xl md:text-5xl text-slate-900 mb-6 leading-[1.1] tracking-tight">
+                        Start Your Cognitive Transformation
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed mb-8">
+                        Ready to deploy custom AI architectures? Book a session with our principal engineers. We will analyze your datasets, performance needs, and compliance frameworks to map out an integration roadmap.
+                    </p>
+                    
+                    <div class="space-y-4" aria-label="Contact information">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-brand-primary">mail</span>
+                            <span class="text-sm font-mono text-slate-700">contact@aetheris.ai</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-brand-secondary">location_on</span>
+                            <span class="text-sm font-mono text-slate-700">San Francisco, CA &amp; Distributed</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-brand-primary">check_circle</span>
+                            <span class="text-sm font-mono text-slate-700">Private VPC data deployments</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Form Panel -->
+                <div class="lg:col-span-7 bg-white border border-slate-200 p-8 md:p-10 rounded-3xl relative shadow-glass-lg">
+                    <div class="absolute top-0 left-1/4 w-[150px] h-[150px] bg-brand-primary/5 rounded-full blur-[60px] pointer-events-none"></div>
+                    
+                    <h3 class="font-bold text-xl md:text-2xl text-slate-900 mb-6 tracking-tight">
+                        Inquire About a Custom AI Solution
+                    </h3>
+                    
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs uppercase font-mono tracking-wider text-slate-500 mb-2 cursor-pointer" for="name">Name</label>
+                                <input class="w-full bg-white border border-slate-300 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary rounded-xl text-sm text-slate-900 px-4 py-3 cursor-text" id="name" required placeholder="Alexander Vance" type="text"/>
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase font-mono tracking-wider text-slate-500 mb-2 cursor-pointer" for="email">Work Email</label>
+                                <input class="w-full bg-white border border-slate-300 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary rounded-xl text-sm text-slate-900 px-4 py-3 cursor-text" id="email" required placeholder="alex@company.com" type="email"/>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase font-mono tracking-wider text-slate-500 mb-2">Primary AI Objectives</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                <label class="flex items-center gap-3 p-3.5 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-brand-primary/45 select-none shadow-sm">
+                                    <input class="rounded text-brand-primary focus:ring-0 focus:ring-offset-0 bg-white border-slate-300 cursor-pointer" name="interests" value="agents" type="checkbox"/>
+                                    <span>Autonomous Agents</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3.5 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-brand-primary/45 select-none shadow-sm">
+                                    <input class="rounded text-brand-primary focus:ring-0 focus:ring-offset-0 bg-white border-slate-300 cursor-pointer" name="interests" value="rag" type="checkbox"/>
+                                    <span>Enterprise RAG &amp; QA</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3.5 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-brand-primary/45 select-none shadow-sm">
+                                    <input class="rounded text-brand-primary focus:ring-0 focus:ring-offset-0 bg-white border-slate-300 cursor-pointer" name="interests" value="finetuning" type="checkbox"/>
+                                    <span>LLM Fine-Tuning</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3.5 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-brand-primary/45 select-none shadow-sm">
+                                    <input class="rounded text-brand-primary focus:ring-0 focus:ring-offset-0 bg-white border-slate-300 cursor-pointer" name="interests" value="engineering" type="checkbox"/>
+                                    <span>Full-Stack AI Apps</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase font-mono tracking-wider text-slate-500 mb-2 cursor-pointer" for="details">Project Scope &amp; Pipeline Data</label>
+                            <textarea class="w-full bg-white border border-slate-300 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary rounded-xl text-sm text-slate-900 px-4 py-3 min-h-[120px] custom-scrollbar cursor-text" id="details" required placeholder="Describe your data formats, expected latency objectives, and key user interactions..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-primary hover:bg-orange-600 hover:scale-[1.01] active:scale-95 text-white font-bold py-4 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 shadow-glass-md cursor-pointer">
+                            <span class="material-symbols-outlined text-[20px]">send</span>
+                            Request Assessment Outline
+                        </button>
+                    </form>
+                    
+                    <!-- Success popup -->
+                    <div id="form-success" class="hidden absolute inset-0 bg-white/98 rounded-3xl flex flex-col items-center justify-center text-center p-8 z-10 transition-all duration-300">
+                        <span class="material-symbols-outlined text-brand-primary text-[64px] mb-4 animate-bounce">check_circle</span>
+                        <h4 class="font-bold text-2xl text-slate-900 mb-2 tracking-tight">Scope Request Logged</h4>
+                        <p class="text-slate-600 text-sm max-w-sm leading-relaxed">
+                            Thank you. Our principal system architect will evaluate your inputs and reply within 24 hours with a custom blueprint proposal.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-16 bg-[#F1F5F9] border-t border-slate-200 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-start gap-10">
+            
+            <div class="flex flex-col gap-3">
+                <a href="#" class="flex items-center gap-3">
+                    <div class="relative w-8 h-8 flex items-center justify-center">
+                        <div class="absolute inset-0 bg-brand-secondary rounded-lg"></div>
+                        <div class="absolute inset-[2px] bg-[#F8FAFC] rounded-[6px] flex items-center justify-center">
+                            <span class="material-symbols-outlined text-brand-primary text-[16px]">psychology</span>
+                        </div>
+                    </div>
+                    <span class="font-bold text-base tracking-wider text-slate-900">AETHERIS AI</span>
+                </a>
+                <p class="text-xs text-slate-600 max-w-xs leading-relaxed mt-2">
+                    Architecting secure, private cognitive workflow swarms and domain models for global enterprise systems.
+                </p>
+            </div>
+
+            <!-- Links grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-10">
+                <div class="flex flex-col gap-3 text-xs" aria-label="Capabilities sitemap">
+                    <span class="font-mono uppercase tracking-wider text-slate-800 font-bold">Capabilities</span>
+                    <a class="text-slate-600 hover:text-brand-primary transition-colors cursor-pointer" href="#services">Autonomous Workflows</a>
+                    <a class="text-slate-600 hover:text-brand-primary transition-colors cursor-pointer" href="#services">Enterprise RAG</a>
+                    <a class="text-slate-400 hover:text-brand-primary transition-colors cursor-pointer" href="#services">Adapter Tuning</a>
+                    <a class="text-slate-600 hover:text-brand-primary transition-colors cursor-pointer" href="#services">API Architectures</a>
+                </div>
+                <div class="flex flex-col gap-3 text-xs" aria-label="Interactive sitemap">
+                    <span class="font-mono uppercase tracking-wider text-slate-800 font-bold">Interactive</span>
+                    <a class="text-slate-600 hover:text-brand-primary transition-colors cursor-pointer" href="#console">Orchestration Trace</a>
+                    <a class="text-slate-600 hover:text-brand-primary transition-colors cursor-pointer" href="#tech">Production Stack</a>
+                    <a class="text-slate-600 hover:text-brand-primary transition-colors cursor-pointer" href="#case-studies">Impact Metrics</a>
+                </div>
+                <div class="flex flex-col gap-3 text-xs" aria-label="Company sitemap">
+                    <span class="font-mono uppercase tracking-wider text-slate-800 font-bold">Company</span>
+                    <a class="text-slate-600 hover:text-brand-primary transition-colors cursor-pointer" href="careers.html">Careers</a>
+                    <a class="text-slate-600 hover:text-brand-primary transition-colors cursor-pointer" href="#">Security Isolation</a>
+                    <a class="text-slate-600 hover:text-brand-primary transition-colors cursor-pointer" href="#">Weights Ownership</a>
+                    <a class="text-slate-600 hover:text-brand-primary transition-colors cursor-pointer" href="#">Terms of Service</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 border-t border-slate-200 pt-8 mt-12 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono text-slate-500">
+            <p>© 2026 Aetheris AI. All rights reserved.</p>
+            <p>Made for Aetheris Cognitive Software Systems.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic Scripts -->
+    <script>
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const promptInput = document.getElementById('prompt-input');
+        const generateBtn = document.getElementById('generate-btn');
+        const suggestionChips = document.querySelectorAll('.suggestion-chip');
+        const nodeTabs = document.querySelectorAll('.node-tab');
+        const consoleOutput = document.getElementById('console-output');
+        const consoleStatus = document.getElementById('console-status');
+        const btnRunSim = document.getElementById('btn-run-sim');
+        const btnClearConsole = document.getElementById('btn-clear-console');
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+        
+        // Telemetry DOM elements
+        const statTps = document.getElementById('stat-tps');
+        const statLatency = document.getElementById('stat-latency');
+        const statAccuracy = document.getElementById('stat-accuracy');
+        const statCost = document.getElementById('stat-cost');
+        const loadVal = document.getElementById('load-val');
+        const loadBar = document.getElementById('load-bar');
+
+        // Canvas Interactive Animation
+        const canvas = document.getElementById('animation-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 150 };
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.8;
+                this.vy = (Math.random() - 0.5) * 0.8;
+                this.radius = Math.random() * 2 + 1;
+                // Alternate particle colors: solid orange (#F97316) or solid green (#10B981)
+                this.color = Math.random() > 0.5 ? '#F97316' : '#10B981';
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Wrap around edges
+                if (this.x < 0) this.x = canvas.width;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.y < 0) this.y = canvas.height;
+                if (this.y > canvas.height) this.y = 0;
+
+                // Mouse interaction - push particles slightly
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dx = mouse.x - this.x;
+                    const dy = mouse.y - this.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < mouse.radius) {
+                        const force = (mouse.radius - distance) / mouse.radius;
+                        const angle = Math.atan2(dy, dx);
+                        const forceX = Math.cos(angle) * force * 0.6;
+                        const forceY = Math.sin(angle) * force * 0.6;
+                        this.x -= forceX;
+                        this.y -= forceY;
+                    }
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            // Determine density based on screen size
+            const count = Math.min(80, Math.floor((canvas.width * canvas.height) / 18000));
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function connectParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 110) {
+                        // Select color based on particle (orange or green)
+                        // Make line alpha proportional to distance
+                        // Scaled alpha up by 3x on light background for visibility
+                        const alpha = ((110 - distance) / 110) * 0.22;
+                        const baseColor = particles[i].color === '#F97316' ? '249, 115, 22' : '16, 185, 129';
+                        
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(${baseColor}, ${alpha})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+                    }
+                }
+
+                // Draw connection to mouse cursor
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dx = particles[i].x - mouse.x;
+                    const dy = particles[i].y - mouse.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < mouse.radius) {
+                        // Scaled alpha up on light background
+                        const alpha = ((mouse.radius - distance) / mouse.radius) * 0.22;
+                        const baseColor = particles[i].color === '#F97316' ? '249, 115, 22' : '16, 185, 129';
+                        
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.strokeStyle = `rgba(${baseColor}, ${alpha})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            connectParticles();
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        animate();
+
+        // Mobile menu toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('span');
+            icon.textContent = mobileMenu.classList.contains('hidden') ? 'menu' : 'close';
+        });
+
+        // Close mobile menu on clicking any navigation link
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.querySelector('span').textContent = 'menu';
+            });
+        });
+
+        // Suggestion Chip handlers
+        suggestionChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                const prompt = chip.getAttribute('data-prompt');
+                promptInput.value = prompt;
+                promptInput.focus();
+                // Smooth scroll to console area so they can see simulation
+                document.getElementById('console').scrollIntoView({ behavior: 'smooth' });
+                // Trigger simulation
+                runSimulation(prompt);
+            });
+        });
+
+        // Prompt Input Button trigger
+        generateBtn.addEventListener('click', () => {
+            const query = promptInput.value.trim();
+            if (query) {
+                document.getElementById('console').scrollIntoView({ behavior: 'smooth' });
+                runSimulation(query);
+            } else {
+                promptInput.focus();
+            }
+        });
+
+        // Node tabs trigger
+        nodeTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                nodeTabs.forEach(t => {
+                    t.classList.remove('active', 'bg-slate-800', 'border-brand-primary', 'text-slate-100');
+                    t.classList.add('border-slate-200', 'text-slate-600');
+                });
+                
+                tab.classList.add('active', 'bg-slate-800', 'border-brand-primary', 'text-slate-100');
+                tab.classList.remove('border-slate-200', 'text-slate-600');
+                
+                const nodeType = tab.getAttribute('data-node');
+                runSimulationForNode(nodeType);
+            });
+        });
+
+        // Console simulation runtime logs database
+        const logsDatabase = {
+            rag: [
+                { text: ">>> Initializing Cognitive RAG Vector Pipeline...", color: "text-brand-primary" },
+                { text: "[sys] Connecting to Qdrant cluster (nodes=6, replicas=2)...", color: "text-slate-400" },
+                { text: "[sys] Connection established. Vector node latency: 4.8ms", color: "text-brand-secondary" },
+                { text: "[query] Incoming semantic payload: 'Synthesize quarterly analysis ratios'", color: "text-slate-100" },
+                { text: "[agent] Rewriting query tokens: 'financial cashflow statements Q1-Q4 EBITDA metrics'", color: "text-brand-secondary" },
+                { text: "[vector] Executing HNSW vector indexing search...", color: "text-slate-400" },
+                { text: "[vector] Query match complete. Retreived 14 high-density chunks. Max-score: 0.942", color: "text-brand-secondary" },
+                { text: "[retriever] Compiling retrieved document structures...", color: "text-slate-400" },
+                { text: "[retriever] Running Cross-Encoder Reranker (cohort-size=25)...", color: "text-slate-400" },
+                { text: "[retriever] Top 5 elements loaded. Compressing prompt space (8,400 tokens -> 2,100 tokens)...", color: "text-brand-primary" },
+                { text: "[llm] Initiating context stream to Claude-3-5-Sonnet API...", color: "text-slate-400" },
+                { text: "[llm] Streaming reasoning trace active...", color: "text-brand-primary" },
+                { text: "[llm] Response synthesis complete.", color: "text-brand-secondary" },
+                { text: ">>> Stream closed. Output generated. Hallucination Guard verification: 100% confidence.", color: "text-brand-secondary" }
+            ],
+            agents: [
+                { text: ">>> Triggering Multi-Agent Autonomous Swarm Workflows...", color: "text-brand-primary" },
+                { text: "[sys] Initializing Orchestrator Node (agents=3, validation-loops=1)...", color: "text-slate-400" },
+                { text: "[orchestrator] Objective: 'Review contract payloads and update CRM record'", color: "text-slate-100" },
+                { text: "[agent-1] DocumentParserAgent: Extraction run starting on PDF object 810...", color: "text-brand-primary" },
+                { text: "[agent-1] DocumentParserAgent: Parsed text metadata: customer_id, renewal_date, contract_val", color: "text-brand-primary" },
+                { text: "[orchestrator] Passing data package to APIConnectorAgent...", color: "text-slate-400" },
+                { text: "[agent-2] APIConnectorAgent: Preparing payload structure for Salesforce endpoint...", color: "text-brand-secondary" },
+                { text: "[agent-2] APIConnectorAgent: POST query submitted to /services/data/v58.0/sobjects/Contract/", color: "text-slate-400" },
+                { text: "[agent-2] APIConnectorAgent: Error status returned: 400 Bad Request. Invalid date format.", color: "text-red-400" },
+                { text: "[orchestrator] Error intercepted. Routing to SelfCorrectionEngine...", color: "text-brand-primary" },
+                { text: "[correction] Re-evaluating date string 'June 24, 2026'. Correcting to ISO format: '2026-06-24'...", color: "text-brand-secondary" },
+                { text: "[agent-2] APIConnectorAgent: Retrying POST request with corrected formatting...", color: "text-slate-400" },
+                { text: "[agent-2] APIConnectorAgent: SUCCESS response. Transaction ID: ref_84711b", color: "text-brand-secondary" },
+                { text: "[agent-3] ValidationGuard: Inspecting updated records on database...", color: "text-brand-secondary" },
+                { text: ">>> Multi-agent consensus achieved. Pipeline run terminated successfully.", color: "text-brand-secondary" }
+            ],
+            finetune: [
+                { text: ">>> Activating Llama-3 Fine-Tuning Weights Alignment Pipeline...", color: "text-brand-secondary" },
+                { text: "[sys] Allocation of 8x NVIDIA H100 GPU clusters online.", color: "text-slate-400" },
+                { text: "[sys] Memory allocation verified: 640GB VRAM ready.", color: "text-brand-secondary" },
+                { text: "[dataset] Loading tokenized proprietary API dataset (samples=150,000)...", color: "text-slate-400" },
+                { text: "[dataset] Token count: 420,000,000 tokens. Splitting 90/10 train/test...", color: "text-brand-primary" },
+                { text: "[trainer] Base weights loaded: meta-llama/Meta-Llama-3-70B-Instruct", color: "text-slate-100" },
+                { text: "[trainer] Injecting PEFT Adapter parameters (LoRA r=16, alpha=32, dropout=0.05)...", color: "text-brand-primary" },
+                { text: "[trainer] Epoch 1/3 starting. Learning rate target: 2e-4. Batch size: 128", color: "text-slate-400" },
+                { text: "[trainer] Step 100/1200 - Loss: 1.482 | Perplexity: 4.40", color: "text-brand-secondary" },
+                { text: "[trainer] Step 200/1200 - Loss: 1.104 | Perplexity: 3.01", color: "text-brand-secondary" },
+                { text: "[trainer] Step 500/1200 - Loss: 0.842 | Perplexity: 2.32", color: "text-brand-secondary" },
+                { text: "[trainer] Evaluation Run - Accuracy Score: 98.6% | Format compliance: 100%", color: "text-brand-secondary" },
+                { text: "[sys] Compiling adapter weights to quantized model format (GGUF fp16)...", color: "text-slate-400" },
+                { text: ">>> Fine-tuning complete. Model weights stored safely in private VPC vector storage.", color: "text-brand-secondary" }
+            ]
+        };
+
+        // Current typing interval
+        let activeInterval = null;
+
+        // Run simulation for node select
+        function runSimulationForNode(nodeType) {
+            if (activeInterval) clearInterval(activeInterval);
+            consoleOutput.innerHTML = "";
+            consoleStatus.textContent = "Processing";
+            consoleStatus.className = "text-[10px] font-mono text-brand-primary bg-brand-primary/10 border border-brand-primary/20 px-2 py-0.5 rounded uppercase font-semibold animate-pulse";
+
+            // Update stats depending on node
+            if (nodeType === 'rag') {
+                updateStats(154.2, 12.4, 99.8, 0.0012, 55);
+            } else if (nodeType === 'agents') {
+                updateStats(92.8, 38.6, 99.4, 0.0048, 72);
+            } else if (nodeType === 'finetune') {
+                updateStats(2800.0, 1.2, 98.6, 0.1420, 94);
+            }
+
+            const messages = logsDatabase[nodeType];
+            let index = 0;
+            
+            function printNextLine() {
+                if (index < messages.length) {
+                    const msg = messages[index];
+                    const line = document.createElement('div');
+                    line.className = `${msg.color} opacity-0 transition-opacity duration-300 flex gap-2`;
+                    
+                    // Add time prefix
+                    const time = new Date().toLocaleTimeString().split(' ')[0];
+                    line.innerHTML = `<span class="text-slate-600 select-none">[${time}]</span> <span>${msg.text}</span>`;
+                    
+                    consoleOutput.appendChild(line);
+                    consoleOutput.scrollTop = consoleOutput.scrollHeight;
+                    
+                    setTimeout(() => line.classList.remove('opacity-0'), 10);
+                    index++;
+                } else {
+                    clearInterval(activeInterval);
+                    activeInterval = null;
+                    consoleStatus.textContent = "Ready";
+                    consoleStatus.className = "text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded uppercase font-semibold";
+                }
+            }
+
+            printNextLine();
+            activeInterval = setInterval(printNextLine, 350);
+        }
+
+        // Custom Prompt input generator simulation
+        function runSimulation(customQuery) {
+            if (activeInterval) clearInterval(activeInterval);
+            consoleOutput.innerHTML = "";
+            consoleStatus.textContent = "Simulating";
+            consoleStatus.className = "text-[10px] font-mono text-brand-primary bg-brand-primary/10 border border-brand-primary/20 px-2 py-0.5 rounded uppercase font-semibold animate-pulse";
+
+            const steps = [
+                { text: `>>> Custom AI Architecture Synthesis initiated for request:`, color: "text-brand-primary" },
+                { text: `"${customQuery}"`, color: "text-slate-100 font-bold" },
+                { text: `[planner] Parsing query tokens & semantic requirements...`, color: "text-slate-400" },
+                { text: `[planner] Determining cognitive components needed...`, color: "text-slate-400" },
+                { text: `[system] Core components allocated:`, color: "text-brand-primary" },
+                { text: `   - Vector Database Layer (Qdrant semantic index)`, color: "text-slate-400" },
+                { text: `   - RAG orchestrator + Cross-encoder rerank module`, color: "text-slate-400" },
+                { text: `   - Agent self-correction loops & validation gatekeeper`, color: "text-slate-400" },
+                { text: `[trainer] Checking if weights fine-tuning is required... (Yes, payload compliance)`, color: "text-brand-secondary" },
+                { text: `[system] Resource Allocation: $0.0028 per 1,000 tokens. Max-latency target: <150ms`, color: "text-brand-secondary" },
+                { text: `[compiler] Building private workspace deployment package (Docker)...`, color: "text-slate-400" },
+                { text: `[compiler] Compilation complete. Ready for Sandbox deployment.`, color: "text-brand-secondary" },
+                { text: `>>> Simulation run finished. Select a core node to view real logs.`, color: "text-brand-secondary" }
+            ];
+
+            updateStats(112.4, 22.8, 99.6, 0.0028, 62);
+            let index = 0;
+            
+            function printNextLine() {
+                if (index < steps.length) {
+                    const msg = steps[index];
+                    const line = document.createElement('div');
+                    line.className = `${msg.color} flex gap-2`;
+                    const time = new Date().toLocaleTimeString().split(' ')[0];
+                    line.innerHTML = `<span class="text-slate-600 select-none">[${time}]</span> <span>${msg.text}</span>`;
+                    consoleOutput.appendChild(line);
+                    consoleOutput.scrollTop = consoleOutput.scrollHeight;
+                    index++;
+                } else {
+                    clearInterval(activeInterval);
+                    activeInterval = null;
+                    consoleStatus.textContent = "Ready";
+                    consoleStatus.className = "text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded uppercase font-semibold";
+                }
+            }
+
+            printNextLine();
+            activeInterval = setInterval(printNextLine, 300);
+        }
+
+        // Helper to update telemetry display values
+        function updateStats(tps, latency, accuracy, cost, loadPercent) {
+            statTps.textContent = tps.toFixed(1);
+            statLatency.textContent = latency.toFixed(1);
+            statAccuracy.textContent = `${accuracy.toFixed(1)}%`;
+            statCost.textContent = `$${cost.toFixed(4)}`;
+            loadVal.textContent = `${(loadPercent * 0.35).toFixed(1)} ops/s`;
+            loadBar.style.width = `${loadPercent}%`;
+        }
+
+        // Run simulation tab trigger buttons
+        btnRunSim.addEventListener('click', () => {
+            const activeTab = document.querySelector('.node-tab.active');
+            if (activeTab) {
+                const nodeType = activeTab.getAttribute('data-node');
+                runSimulationForNode(nodeType);
+            }
+        });
+
+        btnClearConsole.addEventListener('click', () => {
+            if (activeInterval) clearInterval(activeInterval);
+            consoleOutput.innerHTML = '<div class="text-slate-500 font-mono italic">Terminal logs cleared. Click "Execute Run" or select a Node.</div>';
+        });
+
+        // Contact form handling
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formSuccess.classList.remove('hidden');
+            formSuccess.classList.add('animate-slide-up');
+        });
+
+        // Run initial simulation on load
+        window.addEventListener('DOMContentLoaded', () => {
+            runSimulationForNode('rag');
+        });
+    </script>
+</body>
+</html>

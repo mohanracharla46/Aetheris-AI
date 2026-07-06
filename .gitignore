@@ -1,0 +1,11 @@
+# Databases
+database.db
+*.db
+
+# User uploads
+uploads/
+
+# Agent/IDE local configs
+skills-lock.json
+.agents/
+.vscode/
